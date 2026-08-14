@@ -88,10 +88,10 @@ export default function FlashcardsPage({ selectedNote }) {
         await loadCards();
         confetti({ particleCount: 40, spread: 70, origin: { y: 0.7 } });
       } else {
-        setErrorMsg(res.error || 'Failed to generate flashcards via Local Ollama.');
+        setErrorMsg(res.error || 'Failed to generate flashcards.');
       }
     } catch (err) {
-      setErrorMsg(err.message || 'Failed to generate flashcards via Local Ollama.');
+      setErrorMsg(err.message || 'Failed to generate flashcards.');
     } finally {
       setGenerating(false);
     }
@@ -226,7 +226,7 @@ export default function FlashcardsPage({ selectedNote }) {
               style={{ display: 'flex', alignItems: 'center', gap: '6px' }}
             >
               <Sparkles size={16} className={generating ? "animate-spin" : ""} />
-              {generating ? 'Ollama generating...' : 'Regenerate Flashcards'}
+              {generating ? 'Generating...' : 'Regenerate Flashcards'}
             </button>
           </div>
         )}
@@ -314,9 +314,9 @@ export default function FlashcardsPage({ selectedNote }) {
             width: '44px', height: '44px', border: '4px solid var(--primary-light)',
             borderTopColor: 'var(--primary)', borderRadius: '50%', margin: '0 auto 16px'
           }} />
-          <h4 style={{ fontWeight: 700 }}>Generating flashcards with Local Ollama...</h4>
+          <h4 style={{ fontWeight: 700 }}>Generating flashcards...</h4>
           <p style={{ color: 'var(--text-muted)', fontSize: '14px', marginTop: '6px' }}>
-            Analyzing Clean Digital Notes & preserving formulas strictly locally...
+            Analyzing Clean Digital Notes & extracting key concepts and formulas...
           </p>
         </div>
       ) : currentCard ? (
@@ -491,7 +491,7 @@ export default function FlashcardsPage({ selectedNote }) {
           <Layers size={48} color="var(--primary)" style={{ margin: '0 auto 16px' }} />
           <h3>No flashcards found</h3>
           <p style={{ color: 'var(--text-muted)', marginBottom: '20px' }}>
-            Generate flashcards from your Clean Digital Notes using Local Ollama to start SRS revision.
+            Generate flashcards from your Clean Digital Notes to start SRS revision.
           </p>
           {selectedNote && (
             <button
@@ -499,7 +499,7 @@ export default function FlashcardsPage({ selectedNote }) {
               disabled={generating || !ollamaStatus.available}
               className="btn btn-primary"
             >
-              Generate Flashcards with Local Ollama
+              Generate Flashcards
             </button>
           )}
         </div>
